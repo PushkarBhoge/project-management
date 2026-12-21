@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleTheme } from '../../features/themeSlice';
+import { toggleTheme, toggleSnow } from '../../features/themeSlice';
 import { useClerk, useUser } from '@clerk/clerk-react';
-import { SunIcon, MoonIcon, SearchIcon } from 'lucide-react';
+import { SunIcon, MoonIcon, SearchIcon, Snowflake } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { assets } from '../../assets/assets';
 
 const HomeNavbar = () => {
     const [open, setOpen] = useState(false);
     const dispatch = useDispatch();
-    const { theme } = useSelector((state) => state.theme);
+    const { theme, snowEnabled } = useSelector((state) => state.theme);
     const { openSignIn, openSignUp } = useClerk();
     const { user } = useUser();
 
@@ -43,6 +43,20 @@ const HomeNavbar = () => {
                         placeholder="Search features..."
                     />
                 </div>
+
+                {/* Snow Toggle */}
+                <button
+                    onClick={() => dispatch(toggleSnow())}
+                    title={snowEnabled ? "Disable snow" : "Enable snow"}
+                    aria-label={snowEnabled ? "Disable snow effect" : "Enable snow effect"}
+                    className={`size-8 flex items-center justify-center rounded-lg transition active:scale-95 ${
+                        snowEnabled
+                            ? "bg-blue-50 dark:bg-blue-950/60 text-blue-500 dark:text-blue-300 ring-1 ring-blue-200 dark:ring-blue-800"
+                            : "bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 text-gray-400 dark:text-zinc-500"
+                    }`}
+                >
+                    <Snowflake className="size-4" />
+                </button>
 
                 {/* Theme Toggle */}
                 <button
