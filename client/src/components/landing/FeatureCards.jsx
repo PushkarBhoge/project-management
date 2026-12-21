@@ -1,13 +1,13 @@
 import React from 'react';
-import { 
-    Kanban, 
-    Users, 
-    BarChart3, 
-    ShieldCheck, 
-    Zap, 
-    CalendarCheck2, 
-    Layers, 
-    CheckCircle2 
+import {
+    Kanban,
+    Users,
+    BarChart3,
+    ShieldCheck,
+    Zap,
+    CalendarCheck2,
+    Layers,
+    CheckCircle2
 } from 'lucide-react';
 
 const FeatureCards = () => {

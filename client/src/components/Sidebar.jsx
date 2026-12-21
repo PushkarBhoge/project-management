@@ -7,6 +7,7 @@ import { FolderOpenIcon, LayoutDashboardIcon, SettingsIcon, UsersIcon } from 'lu
 import { useClerk } from '@clerk/clerk-react'
 import { useSelector } from 'react-redux'
 import { dark } from '@clerk/themes'
+import { assets } from '../assets/assets'
 
 const Sidebar = ({ isSidebarOpen, setIsSidebarOpen }) => {
 
@@ -33,6 +34,13 @@ const Sidebar = ({ isSidebarOpen, setIsSidebarOpen }) => {
 
     return (
         <div ref={sidebarRef} className={`z-10 bg-white dark:bg-zinc-900 min-w-68 flex flex-col h-screen border-r border-gray-200 dark:border-zinc-800 max-sm:absolute transition-all ${isSidebarOpen ? 'left-0' : '-left-full'} `} >
+            {/* Brand Header */}
+            <NavLink to="/" className="flex items-center gap-2.5 px-5 py-3.5 border-b border-gray-200 dark:border-zinc-800 shrink-0 hover:bg-gray-50/70 dark:hover:bg-zinc-800/40 transition-colors">
+                <img src={assets.logo_transparent} alt="ProjectFlow Logo" className="size-7 object-contain shrink-0" />
+                <span className="font-bold text-base tracking-tight text-gray-900 dark:text-white">
+                    Project<span className="text-blue-600 dark:text-blue-400">Flow</span>
+                </span>
+            </NavLink>
             <WorkspaceDropdown />
             <hr className='border-gray-200 dark:border-zinc-800' />
             <div className='flex-1 overflow-y-scroll no-scrollbar flex flex-col'>

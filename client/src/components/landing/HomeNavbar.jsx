@@ -17,7 +17,7 @@ const HomeNavbar = () => {
         <nav className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 lg:px-20 py-3.5 border-b border-gray-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md transition-colors">
             {/* Brand Logo */}
             <Link to="/" className="flex items-center gap-2.5">
-                <img src={assets.workspace_img_default} alt="ProjectFlow Logo" className="size-9 rounded-xl object-contain shadow-sm" />
+                <img src={assets.logo_transparent} alt="ProjectFlow Logo" className="size-8 object-contain shrink-0" />
                 <span className="font-bold text-lg md:text-xl tracking-tight text-gray-900 dark:text-white">
                     Project<span className="text-blue-600 dark:text-blue-400">Flow</span>
                 </span>

@@ -77,21 +77,19 @@ const PricingCards = () => {
                     <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-gray-100 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800">
                         <button
                             onClick={() => setIsAnnual(false)}
-                            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer ${
-                                !isAnnual
-                                    ? 'bg-white dark:bg-zinc-800 text-gray-900 dark:text-white shadow-sm'
-                                    : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
-                            }`}
+                            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer ${!isAnnual
+                                ? 'bg-white dark:bg-zinc-800 text-gray-900 dark:text-white shadow-sm'
+                                : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                                }`}
                         >
                             Monthly Billing
                         </button>
                         <button
                             onClick={() => setIsAnnual(true)}
-                            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${
-                                isAnnual
-                                    ? 'bg-blue-600 text-white shadow-sm'
-                                    : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
-                            }`}
+                            className={`px-4 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer flex items-center gap-1.5 ${isAnnual
+                                ? 'bg-blue-600 text-white shadow-sm'
+                                : 'text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white'
+                                }`}
                         >
                             <span>Annual Billing</span>
                             <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">
@@ -106,11 +104,10 @@ const PricingCards = () => {
                     {plans.map((plan, index) => (
                         <div
                             key={index}
-                            className={`relative rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${
-                                plan.popular
-                                    ? 'bg-white dark:bg-zinc-900 border-2 border-blue-600 dark:border-blue-500 shadow-xl md:-translate-y-2'
-                                    : 'bg-white dark:bg-zinc-900/60 border border-gray-200 dark:border-zinc-800 shadow-sm hover:shadow-lg'
-                            }`}
+                            className={`relative rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${plan.popular
+                                ? 'bg-white dark:bg-zinc-900 border-2 border-blue-600 dark:border-blue-500 shadow-xl md:-translate-y-2'
+                                : 'bg-white dark:bg-zinc-900/60 border border-gray-200 dark:border-zinc-800 shadow-sm hover:shadow-lg'
+                                }`}
                         >
                             {plan.popular && (
                                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold tracking-wide uppercase shadow-md flex items-center gap-1">
