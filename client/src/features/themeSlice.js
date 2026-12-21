@@ -19,8 +19,19 @@ const getInitialTheme = () => {
     return "light";
 };
 
+const getInitialSnow = () => {
+    if (typeof window !== "undefined") {
+        const stored = localStorage.getItem("snowEnabled");
+        if (stored !== null) {
+            return stored === "true";
+        }
+    }
+    return true;
+};
+
 const initialState = {
     theme: getInitialTheme(),
+    snowEnabled: getInitialSnow(),
 };
 
 const themeSlice = createSlice({
@@ -32,6 +43,11 @@ const themeSlice = createSlice({
             localStorage.setItem("theme", theme);
             document.documentElement.classList.toggle("dark");
             state.theme = theme;
+        },
+        toggleSnow: (state) => {
+            const next = !state.snowEnabled;
+            localStorage.setItem("snowEnabled", String(next));
+            state.snowEnabled = next;
         },
         setTheme: (state, action) => {
             state.theme = action.payload;
@@ -48,5 +64,5 @@ const themeSlice = createSlice({
     },
 });
 
-export const { toggleTheme, setTheme, loadTheme } = themeSlice.actions;
+export const { toggleTheme, toggleSnow, setTheme, loadTheme } = themeSlice.actions;
 export default themeSlice.reducer;

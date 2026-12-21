@@ -1,7 +1,7 @@
 import { SearchIcon, PanelLeft } from 'lucide-react'
 import { useDispatch, useSelector } from 'react-redux'
-import { toggleTheme } from '../features/themeSlice'
-import { MoonIcon, SunIcon } from 'lucide-react'
+import { toggleTheme, toggleSnow } from '../features/themeSlice'
+import { MoonIcon, SunIcon, Snowflake } from 'lucide-react'
 import { assets } from '../assets/assets'
 import { UserButton } from '@clerk/clerk-react'
 import { dark } from '@clerk/themes'
@@ -9,7 +9,7 @@ import { dark } from '@clerk/themes'
 const Navbar = ({ setIsSidebarOpen }) => {
 
     const dispatch = useDispatch();
-    const { theme } = useSelector(state => state.theme);
+    const { theme, snowEnabled } = useSelector(state => state.theme);
 
     return (
         <div className="w-full bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 px-6 xl:px-16 py-3 flex-shrink-0">
@@ -34,6 +34,20 @@ const Navbar = ({ setIsSidebarOpen }) => {
 
                 {/* Right section */}
                 <div className="flex items-center gap-3">
+
+                    {/* Snow Toggle */}
+                    <button
+                        onClick={() => dispatch(toggleSnow())}
+                        title={snowEnabled ? "Disable snow" : "Enable snow"}
+                        aria-label={snowEnabled ? "Disable snow effect" : "Enable snow effect"}
+                        className={`size-8 flex items-center justify-center shadow rounded-lg transition hover:scale-105 active:scale-95 ${
+                            snowEnabled
+                                ? "bg-blue-50 dark:bg-blue-950/60 text-blue-500 dark:text-blue-300 ring-1 ring-blue-200 dark:ring-blue-800"
+                                : "bg-white dark:bg-zinc-800 text-gray-400 dark:text-zinc-500"
+                        }`}
+                    >
+                        <Snowflake className="size-4" />
+                    </button>
 
                     {/* Theme Toggle */}
                     <button onClick={() => dispatch(toggleTheme())} className="size-8 flex items-center justify-center bg-white dark:bg-zinc-800 shadow rounded-lg transition hover:scale-105 active:scale-95">

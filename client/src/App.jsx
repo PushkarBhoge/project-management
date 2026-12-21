@@ -9,10 +9,12 @@ import TaskDetails from "./pages/TaskDetails";
 import LandingPage from "./pages/LandingPage";
 import NotFound from "./pages/NotFound";
 import { SignIn, SignUp } from "@clerk/clerk-react";
+import SnowfallOverlay from "./components/SnowfallOverlay";
 
 const App = () => {
     return (
         <>
+            <SnowfallOverlay />
             <Toaster />
             <Routes>
                 <Route path="/landing" element={<LandingPage />} />
