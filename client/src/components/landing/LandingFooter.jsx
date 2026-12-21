@@ -11,7 +11,7 @@ const LandingFooter = () => {
                     {/* Brand Column */}
                     <div className="col-span-2">
                         <Link to="/" className="flex items-center gap-2.5 mb-3">
-                            <img src={assets.workspace_img_default} alt="ProjectFlow Logo" className="size-8 rounded-xl object-contain shadow-sm" />
+                            <img src={assets.logo_transparent} alt="ProjectFlow Logo" className="size-7 object-contain shrink-0" />
                             <span className="font-bold text-lg tracking-tight text-gray-900 dark:text-white">
                                 Project<span className="text-blue-600 dark:text-blue-400">Flow</span>
                             </span>

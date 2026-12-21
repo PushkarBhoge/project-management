@@ -60,9 +60,8 @@ const FaqSection = () => {
                                 >
                                     <span>{faq.question}</span>
                                     <ChevronDown
-                                        className={`size-4 text-gray-400 dark:text-zinc-500 shrink-0 transition-transform duration-200 ${
-                                            isOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''
-                                        }`}
+                                        className={`size-4 text-gray-400 dark:text-zinc-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''
+                                            }`}
                                     />
                                 </button>
                                 {isOpen && (
