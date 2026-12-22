@@ -56,7 +56,7 @@ const FaqSection = () => {
                             >
                                 <button
                                     onClick={() => toggleFaq(index)}
-                                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm md:text-base text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 sm:gap-4 font-semibold text-sm md:text-base text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
                                 >
                                     <span>{faq.question}</span>
                                     <ChevronDown
@@ -65,7 +65,7 @@ const FaqSection = () => {
                                     />
                                 </button>
                                 {isOpen && (
-                                    <div className="px-5 pb-5 text-xs md:text-sm text-gray-600 dark:text-zinc-400 leading-relaxed border-t border-gray-100 dark:border-zinc-800/80 pt-3">
+                                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs md:text-sm text-gray-600 dark:text-zinc-400 leading-relaxed border-t border-gray-100 dark:border-zinc-800/80 pt-3">
                                         {faq.answer}
                                     </div>
                                 )}

@@ -52,7 +52,7 @@ export default function ProjectSettings({ project }) {
 
     const inputClasses = "w-full px-3 py-2 rounded mt-2 border text-sm dark:bg-zinc-900 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-300";
 
-    const cardClasses = "rounded-lg border p-6 not-dark:bg-white dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border-zinc-300 dark:border-zinc-800";
+    const cardClasses = "rounded-lg border p-4 sm:p-6 not-dark:bg-white dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border-zinc-300 dark:border-zinc-800";
 
     const labelClasses = "text-sm text-zinc-600 dark:text-zinc-400";
 
@@ -75,7 +75,7 @@ export default function ProjectSettings({ project }) {
                     </div>
 
                     {/* Status & Priority */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div className="space-y-2">
                             <label className={labelClasses}>Status</label>
                             <select value={formData.status} onChange={(e) => setFormData({ ...formData, status: e.target.value })} className={inputClasses} >
@@ -98,7 +98,7 @@ export default function ProjectSettings({ project }) {
                     </div>
 
                     {/* Timeline */}
-                    <div className="space-y-4 grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div className="space-y-2">
                             <label className={labelClasses}>Start Date</label>
                             <input type="date" value={format(formData.start_date, "yyyy-MM-dd")} onChange={(e) => setFormData({ ...formData, start_date: new Date(e.target.value) })} className={inputClasses} />
@@ -139,9 +139,9 @@ export default function ProjectSettings({ project }) {
                     {project.members.length > 0 && (
                         <div className="space-y-2 mt-2 max-h-32 overflow-y-auto">
                             {project.members.map((member, index) => (
-                                <div key={index} className="flex items-center justify-between px-3 py-2 rounded dark:bg-zinc-800 text-sm text-zinc-900 dark:text-zinc-300" >
-                                    <span> {member?.user?.email || "Unknown"} </span>
-                                    {project.team_lead === member.user.id && <span className="px-2 py-0.5 rounded-xs ring ring-zinc-200 dark:ring-zinc-600">Team Lead</span>}
+                                <div key={index} className="flex items-center justify-between gap-2 px-3 py-2 rounded dark:bg-zinc-800 text-xs sm:text-sm text-zinc-900 dark:text-zinc-300 min-w-0" >
+                                    <span className="truncate min-w-0"> {member?.user?.email || "Unknown"} </span>
+                                    {project.team_lead === member.user.id && <span className="px-2 py-0.5 rounded-xs ring ring-zinc-200 dark:ring-zinc-600 shrink-0 text-[11px] sm:text-xs">Team Lead</span>}
                                 </div>
                             ))}
                         </div>

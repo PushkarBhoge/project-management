@@ -3,7 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ChevronRightIcon, SettingsIcon, KanbanIcon, ChartColumnIcon, CalendarIcon, ArrowRightIcon } from 'lucide-react';
 import { useSelector } from 'react-redux';
 
-const ProjectSidebar = () => {
+const ProjectSidebar = ({ onNavigate }) => {
 
     const location = useLocation();
 
@@ -33,7 +33,7 @@ const ProjectSidebar = () => {
                 <h3 className="text-xs font-medium text-gray-500 dark:text-zinc-400 uppercase tracking-wider">
                     Projects
                 </h3>
-                <Link to="/projects">
+                <Link to="/projects" onClick={onNavigate}>
                     <button className="size-5 text-gray-500 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 rounded flex items-center justify-center transition-colors duration-200">
                         <ArrowRightIcon className="size-3" />
                     </button>
@@ -49,8 +49,8 @@ const ProjectSidebar = () => {
                             <span className="truncate max-w-40 text-sm">{project.name}</span>
                         </button>
 
-                        {expandedProjects.has(project.id) && (
-                            <div className="ml-5 mt-1 space-y-1">
+                        <div className={`grid transition-all duration-300 ease-in-out ${expandedProjects.has(project.id) ? 'grid-rows-[1fr] opacity-100 mt-1' : 'grid-rows-[0fr] opacity-0'}`}>
+                            <div className="overflow-hidden ml-5 space-y-1">
                                 {getProjectSubItems(project.id).map((subItem) => {
                                     // checking if the current path matches the sub-item's URL
                                     const isActive =
@@ -59,14 +59,14 @@ const ProjectSidebar = () => {
                                         searchParams.get('tab') === subItem.title.toLowerCase();
 
                                     return (
-                                        <Link key={subItem.title} to={subItem.url} className={`flex items-center gap-3 px-3 py-1.5 rounded-lg transition-colors duration-200 text-xs ${isActive ? 'bg-blue-100 text-blue-600 hover:bg-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20' : 'text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800'}`} >
+                                        <Link key={subItem.title} to={subItem.url} onClick={onNavigate} className={`flex items-center gap-3 px-3 py-1.5 rounded-lg transition-colors duration-200 text-xs ${isActive ? 'bg-blue-100 text-blue-600 hover:bg-blue-200 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20' : 'text-gray-600 dark:text-zinc-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-zinc-800'}`} >
                                             <subItem.icon className="size-3" />
                                             {subItem.title}
                                         </Link>
                                     );
                                 })}
                             </div>
-                        )}
+                        </div>
                     </div>
                 ))}
             </div>

@@ -42,8 +42,8 @@ const Team = () => {
             {/* Stats Cards */}
             <div className="flex flex-wrap gap-4">
                 {/* Total Members */}
-                <div className="max-sm:w-full dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-gray-300 dark:border-zinc-800 rounded-lg p-6">
-                    <div className="flex items-center justify-between gap-8 md:gap-22">
+                <div className="max-sm:w-full dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-gray-300 dark:border-zinc-800 rounded-lg p-4 sm:p-6">
+                    <div className="flex items-center justify-between gap-4 md:gap-22">
                         <div>
                             <p className="text-sm text-gray-500 dark:text-zinc-400">Total Members</p>
                             <p className="text-xl font-bold text-gray-900 dark:text-white">{users.length}</p>
@@ -55,8 +55,8 @@ const Team = () => {
                 </div>
 
                 {/* Active Projects */}
-                <div className="max-sm:w-full dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-gray-300 dark:border-zinc-800 rounded-lg p-6">
-                    <div className="flex items-center justify-between gap-8 md:gap-22">
+                <div className="max-sm:w-full dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-gray-300 dark:border-zinc-800 rounded-lg p-4 sm:p-6">
+                    <div className="flex items-center justify-between gap-4 md:gap-22">
                         <div>
                             <p className="text-sm text-gray-500 dark:text-zinc-400">Active Projects</p>
                             <p className="text-xl font-bold text-gray-900 dark:text-white">
@@ -70,8 +70,8 @@ const Team = () => {
                 </div>
 
                 {/* Total Tasks */}
-                <div className="max-sm:w-full dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-gray-300 dark:border-zinc-800 rounded-lg p-6">
-                    <div className="flex items-center justify-between gap-8 md:gap-22">
+                <div className="max-sm:w-full dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-gray-300 dark:border-zinc-800 rounded-lg p-4 sm:p-6">
+                    <div className="flex items-center justify-between gap-4 md:gap-22">
                         <div>
                             <p className="text-sm text-gray-500 dark:text-zinc-400">Total Tasks</p>
                             <p className="text-xl font-bold text-gray-900 dark:text-white">{tasks.length}</p>
@@ -167,17 +167,17 @@ const Team = () => {
                                     key={user.id}
                                     className="p-4 border border-gray-200 dark:border-zinc-800 rounded-md bg-white dark:bg-zinc-900"
                                 >
-                                    <div className="flex items-center gap-3 mb-2">
+                                    <div className="flex items-center gap-3 mb-2 min-w-0">
                                         <img
                                             src={user.user.image}
                                             alt={user.user.name}
-                                            className="size-9 rounded-full bg-gray-200 dark:bg-zinc-800"
+                                            className="size-9 rounded-full bg-gray-200 dark:bg-zinc-800 shrink-0"
                                         />
-                                        <div>
-                                            <p className="font-medium text-gray-900 dark:text-white">
+                                        <div className="min-w-0 flex-1">
+                                            <p className="font-medium text-gray-900 dark:text-white truncate">
                                                 {user.user?.name || "Unknown User"}
                                             </p>
-                                            <p className="text-sm text-gray-500 dark:text-zinc-400">
+                                            <p className="text-xs sm:text-sm text-gray-500 dark:text-zinc-400 break-all">
                                                 {user.user.email}
                                             </p>
                                         </div>

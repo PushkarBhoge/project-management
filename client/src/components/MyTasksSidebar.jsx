@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { CheckSquareIcon, ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
+import { CheckSquareIcon, ChevronRightIcon } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { useUser } from '@clerk/clerk-react';
 
-function MyTasksSidebar() {
+function MyTasksSidebar({ onNavigate }) {
 
     const {user} = useUser()
 
@@ -51,15 +51,11 @@ function MyTasksSidebar() {
                         {myTasks.length}
                     </span>
                 </div>
-                {showMyTasks ? (
-                    <ChevronDownIcon className="w-4 h-4 text-gray-500 dark:text-zinc-400" />
-                ) : (
-                    <ChevronRightIcon className="w-4 h-4 text-gray-500 dark:text-zinc-400" />
-                )}
+                <ChevronRightIcon className={`w-4 h-4 text-gray-500 dark:text-zinc-400 transition-transform duration-200 ${showMyTasks ? 'rotate-90' : ''}`} />
             </div>
 
-            {showMyTasks && (
-                <div className="mt-2 pl-2">
+            <div className={`grid transition-all duration-300 ease-in-out ${showMyTasks ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'}`}>
+                <div className="overflow-hidden pl-2">
                     <div className="space-y-1">
                         {myTasks.length === 0 ? (
                             <div className="px-3 py-2 text-xs text-gray-500 dark:text-zinc-500 text-center">
@@ -67,7 +63,7 @@ function MyTasksSidebar() {
                             </div>
                         ) : (
                             myTasks.map((task, index) => (
-                                <Link key={index} to={`/taskDetails?projectId=${task.projectId}&taskId=${task.id}`} className="w-full rounded-lg transition-all duration-200 text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white" >
+                                <Link key={index} to={`/taskDetails?projectId=${task.projectId}&taskId=${task.id}`} onClick={onNavigate} className="block w-full rounded-lg transition-all duration-200 text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white" >
                                     <div className="flex items-center gap-2 px-3 py-2 w-full min-w-0">
                                         <div className={`w-2 h-2 rounded-full ${getTaskStatusColor(task.status)} flex-shrink-0`} />
                                         <div className="flex-1 min-w-0">
@@ -84,7 +80,7 @@ function MyTasksSidebar() {
                         )}
                     </div>
                 </div>
-            )}
+            </div>
         </div>
     );
 }

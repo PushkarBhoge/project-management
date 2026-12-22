@@ -4,10 +4,10 @@ import { Link } from 'react-router-dom';
 export default function NotFound() {
     return (
         <div className="min-h-screen bg-white dark:bg-zinc-950 text-gray-900 dark:text-white flex flex-col items-center justify-center text-sm px-4 py-20 transition-colors">
-            <h1 className="text-5xl md:text-7xl font-extrabold bg-gradient-to-r from-gray-900 via-gray-700 to-gray-500 dark:from-white dark:via-zinc-300 dark:to-zinc-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl text-center font-extrabold bg-gradient-to-r from-gray-900 via-gray-700 to-gray-500 dark:from-white dark:via-zinc-300 dark:to-zinc-600 bg-clip-text text-transparent">
                 404 Not Found
             </h1>
-            <div className="h-px w-72 md:w-80 rounded bg-gradient-to-r from-gray-300 via-gray-400 to-gray-200 dark:from-zinc-700 dark:via-zinc-500 dark:to-zinc-800 my-6 md:my-8"></div>
+            <div className="h-px w-full max-w-72 md:max-w-80 rounded bg-gradient-to-r from-gray-300 via-gray-400 to-gray-200 dark:from-zinc-700 dark:via-zinc-500 dark:to-zinc-800 my-6 md:my-8"></div>
             <p className="md:text-xl text-base text-gray-500 dark:text-zinc-400 max-w-lg text-center leading-relaxed">
                 The page you are looking for does not exist, has been removed, or was moved to another workspace.
             </p>

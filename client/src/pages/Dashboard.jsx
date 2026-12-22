@@ -29,12 +29,12 @@ const Dashboard = () => {
 
             <StatsGrid />
 
-            <div className="grid lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 space-y-8">
+            <div className="grid lg:grid-cols-3 gap-6 sm:gap-8">
+                <div className="lg:col-span-2 space-y-6 sm:space-y-8 min-w-0">
                     <ProjectOverview />
                     <RecentActivity />
                 </div>
-                <div>
+                <div className="min-w-0">
                     <TasksSummary />
                 </div>
             </div>

@@ -6,10 +6,10 @@ import { assets } from '../../assets/assets';
 const LandingFooter = () => {
     return (
         <footer className="bg-gray-50 dark:bg-zinc-950 border-t border-gray-200 dark:border-zinc-800 transition-colors text-xs text-gray-500 dark:text-zinc-400">
-            <div className="max-w-6xl mx-auto px-6 py-14">
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 mb-10 sm:mb-12">
                     {/* Brand Column */}
-                    <div className="col-span-2">
+                    <div className="col-span-1 min-[420px]:col-span-2">
                         <Link to="/" className="flex items-center gap-2.5 mb-3">
                             <img src={assets.logo_transparent} alt="ProjectFlow Logo" className="size-7 object-contain shrink-0" />
                             <span className="font-bold text-lg tracking-tight text-gray-900 dark:text-white">

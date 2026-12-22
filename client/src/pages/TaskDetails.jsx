@@ -90,24 +90,24 @@ const TaskDetails = () => {
         <div className="flex flex-col-reverse lg:flex-row gap-6 sm:p-4 text-gray-900 dark:text-zinc-100 max-w-6xl mx-auto">
             {/* Left: Comments / Chatbox */}
             <div className="w-full lg:w-2/3">
-                <div className="p-5 rounded-md  border border-gray-300 dark:border-zinc-800  flex flex-col lg:h-[80vh]">
+                <div className="p-3.5 sm:p-5 rounded-md border border-gray-300 dark:border-zinc-800 flex flex-col lg:h-[80vh]">
                     <h2 className="text-base font-semibold flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
                         <MessageCircle className="size-5" /> Task Discussion ({comments.length})
                     </h2>
 
                     <div className="flex-1 md:overflow-y-scroll no-scrollbar">
                         {comments.length > 0 ? (
-                            <div className="flex flex-col gap-4 mb-6 mr-2">
+                            <div className="flex flex-col gap-3 sm:gap-4 mb-6 sm:mr-2">
                                 {comments.map((comment) => (
-                                    <div key={comment.id} className={`sm:max-w-4/5 dark:bg-gradient-to-br dark:from-zinc-800 dark:to-zinc-900 border border-gray-300 dark:border-zinc-700 p-3 rounded-md ${comment.user.id === user?.id ? "ml-auto" : "mr-auto"}`} >
-                                        <div className="flex items-center gap-2 mb-1 text-sm text-gray-500 dark:text-zinc-400">
-                                            <img src={comment.user.image} alt="avatar" className="size-5 rounded-full" />
+                                    <div key={comment.id} className={`w-full max-w-full sm:max-w-4/5 dark:bg-gradient-to-br dark:from-zinc-800 dark:to-zinc-900 border border-gray-300 dark:border-zinc-700 p-3 rounded-md break-words ${comment.user.id === user?.id ? "ml-auto" : "mr-auto"}`} >
+                                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-1 text-xs sm:text-sm text-gray-500 dark:text-zinc-400">
+                                            <img src={comment.user.image} alt="avatar" className="size-5 rounded-full shrink-0" />
                                             <span className="font-medium text-gray-900 dark:text-white">{comment.user.name}</span>
-                                            <span className="text-xs text-gray-400 dark:text-zinc-600">
+                                            <span className="text-[11px] sm:text-xs text-gray-400 dark:text-zinc-600">
                                                 • {format(new Date(comment.createdAt), "dd MMM yyyy, HH:mm")}
                                             </span>
                                         </div>
-                                        <p className="text-sm text-gray-900 dark:text-zinc-200">{comment.content}</p>
+                                        <p className="text-sm text-gray-900 dark:text-zinc-200 break-words">{comment.content}</p>
                                     </div>
                                 ))}
                             </div>
@@ -117,7 +117,7 @@ const TaskDetails = () => {
                     </div>
 
                     {/* Add Comment */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-end gap-3">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
                         <textarea
                             value={newComment}
                             onChange={(e) => setNewComment(e.target.value)}
@@ -125,7 +125,7 @@ const TaskDetails = () => {
                             className="w-full dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 rounded-md p-2 text-sm text-gray-900 dark:text-zinc-200 resize-none focus:outline-none focus:ring-1 focus:ring-blue-600"
                             rows={3}
                         />
-                        <button onClick={handleAddComment} className="bg-gradient-to-l from-blue-500 to-blue-600 transition-colors text-white text-sm px-5 py-2 rounded " >
+                        <button onClick={handleAddComment} className="w-full sm:w-auto bg-gradient-to-l from-blue-500 to-blue-600 transition-colors text-white text-sm px-5 py-2 rounded shrink-0" >
                             Post
                         </button>
                     </div>
@@ -135,7 +135,7 @@ const TaskDetails = () => {
             {/* Right: Task + Project Info */}
             <div className="w-full lg:w-1/2 flex flex-col gap-6">
                 {/* Task Info */}
-                <div className="p-5 rounded-md bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-800 ">
+                <div className="p-3.5 sm:p-5 rounded-md bg-white dark:bg-zinc-900 border border-gray-300 dark:border-zinc-800 ">
                     <div className="mb-3">
                         <h1 className="text-lg font-medium text-gray-900 dark:text-zinc-100">{task.title}</h1>
                         <div className="flex flex-wrap gap-2 mt-2">
