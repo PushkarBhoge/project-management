@@ -54,21 +54,21 @@ const RecentActivity = () => {
                             const iconColor = typeIcons[task.type]?.color || "text-gray-500 dark:text-gray-400";
 
                             return (
-                                <div key={task.id} className="p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-                                    <div className="flex items-start gap-4">
-                                        <div className="p-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg">
+                                <div key={task.id} className="p-4 sm:p-6 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+                                    <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                                        <div className="p-2 bg-zinc-200 dark:bg-zinc-800 rounded-lg shrink-0">
                                             <TypeIcon className={`w-4 h-4 ${iconColor}`} />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <div className="flex items-start justify-between mb-2">
-                                                <h4 className="text-zinc-800 dark:text-zinc-200 truncate">
+                                            <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 mb-2">
+                                                <h4 className="text-sm sm:text-base text-zinc-800 dark:text-zinc-200 truncate min-w-0">
                                                     {task.title}
                                                 </h4>
-                                                <span className={`ml-2 px-2 py-1 rounded text-xs ${statusColors[task.status] || "bg-zinc-300 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"}`}>
+                                                <span className={`px-2 py-0.5 sm:py-1 rounded text-[11px] sm:text-xs shrink-0 whitespace-nowrap ${statusColors[task.status] || "bg-zinc-300 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-300"}`}>
                                                     {task.status.replace("_", " ")}
                                                 </span>
                                             </div>
-                                            <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
                                                 <span className="capitalize">{task.type.toLowerCase()}</span>
                                                 {task.assignee && (
                                                     <div className="flex items-center gap-1">

@@ -33,7 +33,7 @@ const TestimonialsMarquee = () => {
     ];
 
     const CreateCard = ({ card }) => (
-        <div className="p-4 rounded-xl mx-4 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-sm hover:shadow-md dark:hover:border-zinc-700 transition-all duration-200 w-72 shrink-0">
+        <div className="p-4 rounded-xl mx-2.5 sm:mx-4 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-sm hover:shadow-md dark:hover:border-zinc-700 transition-all duration-200 w-64 sm:w-72 shrink-0">
             <div className="flex gap-2.5 items-center">
                 <img className="size-11 rounded-full object-cover ring-2 ring-blue-500/20" src={card.image} alt={card.name} />
                 <div className="flex flex-col min-w-0">
@@ -79,24 +79,24 @@ const TestimonialsMarquee = () => {
 
             {/* Row 1: Forward Marquee */}
             <div className="marquee-row w-full mx-auto max-w-6xl overflow-hidden relative">
-                <div className="absolute left-0 top-0 h-full w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-r from-white dark:from-zinc-950 to-transparent"></div>
+                <div className="absolute left-0 top-0 h-full w-8 sm:w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-r from-white dark:from-zinc-950 to-transparent"></div>
                 <div className="marquee-inner flex transform-gpu min-w-[200%] pt-4 pb-4">
                     {[...cardsData, ...cardsData].map((card, index) => (
                         <CreateCard key={index} card={card} />
                     ))}
                 </div>
-                <div className="absolute right-0 top-0 h-full w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-l from-white dark:from-zinc-950 to-transparent"></div>
+                <div className="absolute right-0 top-0 h-full w-8 sm:w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-l from-white dark:from-zinc-950 to-transparent"></div>
             </div>
 
             {/* Row 2: Reverse Marquee */}
             <div className="marquee-row w-full mx-auto max-w-6xl overflow-hidden relative mt-2">
-                <div className="absolute left-0 top-0 h-full w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-r from-white dark:from-zinc-950 to-transparent"></div>
+                <div className="absolute left-0 top-0 h-full w-8 sm:w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-r from-white dark:from-zinc-950 to-transparent"></div>
                 <div className="marquee-inner marquee-reverse flex transform-gpu min-w-[200%] pt-4 pb-4">
                     {[...cardsData, ...cardsData].map((card, index) => (
                         <CreateCard key={index} card={card} />
                     ))}
                 </div>
-                <div className="absolute right-0 top-0 h-full w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-l from-white dark:from-zinc-950 to-transparent"></div>
+                <div className="absolute right-0 top-0 h-full w-8 sm:w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-l from-white dark:from-zinc-950 to-transparent"></div>
             </div>
         </section>
     );

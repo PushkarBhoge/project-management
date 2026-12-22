@@ -101,7 +101,7 @@ const ProjectTasks = ({ tasks }) => {
     return (
         <div>
             {/* Filters */}
-            <div className="flex flex-wrap gap-4 mb-4">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-4 mb-4">
                 {["status", "type", "priority", "assignee"].map((name) => {
                     const options = {
                         status: [
@@ -130,7 +130,7 @@ const ProjectTasks = ({ tasks }) => {
                         ],
                     };
                     return (
-                        <select key={name} name={name} onChange={handleFilterChange} className="border bg-white dark:bg-zinc-900 border-zinc-300 dark:border-zinc-800 outline-none px-3 py-1 rounded text-sm text-zinc-900 dark:text-zinc-200" >
+                        <select key={name} name={name} onChange={handleFilterChange} className="w-full sm:w-auto border bg-white dark:bg-zinc-900 border-zinc-300 dark:border-zinc-800 outline-none px-2.5 sm:px-3 py-1.5 sm:py-1 rounded text-xs sm:text-sm text-zinc-900 dark:text-zinc-200" >
                             {options[name].map((opt, idx) => (
                                 <option className="bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-200" key={idx} value={opt.value}>{opt.label}</option>
                             ))}

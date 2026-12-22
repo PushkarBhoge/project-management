@@ -60,13 +60,16 @@ const ProjectCalendar = ({ tasks }) => {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-7 text-xs text-zinc-600 dark:text-zinc-400 mb-2 text-center">
+                    <div className="grid grid-cols-7 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 mb-2 text-center">
                         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
-                            <div key={day}>{day}</div>
+                            <div key={day}>
+                                <span className="sm:hidden">{day.slice(0, 2)}</span>
+                                <span className="hidden sm:inline">{day}</span>
+                            </div>
                         ))}
                     </div>
 
-                    <div className="grid grid-cols-7 gap-2">
+                    <div className="grid grid-cols-7 gap-1 sm:gap-2">
                         {daysInMonth.map((day) => {
                             const dayTasks = getTasksForDate(day);
                             const isSelected = isSameDay(day, selectedDate);
@@ -76,13 +79,16 @@ const ProjectCalendar = ({ tasks }) => {
                                 <button
                                     key={day}
                                     onClick={() => setSelectedDate(day)}
-                                    className={`sm:h-14 rounded-md flex flex-col items-center justify-center text-sm
+                                    className={`h-10 sm:h-14 rounded-md flex flex-col items-center justify-center text-xs sm:text-sm
                                     ${isSelected ? "bg-blue-200 text-blue-900 dark:bg-blue-600 dark:text-white" : "bg-zinc-50 text-zinc-900 dark:bg-zinc-800/40 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700"}
                                     ${hasOverdue ? "border border-red-300 dark:border-red-500" : ""}`}
                                 >
                                     <span>{format(day, "d")}</span>
                                     {dayTasks.length > 0 && (
-                                        <span className="text-[10px] text-blue-700 dark:text-blue-400">{dayTasks.length} tasks</span>
+                                        <>
+                                            <span className="sm:hidden text-[9px] leading-none text-blue-700 dark:text-blue-400">•{dayTasks.length}</span>
+                                            <span className="hidden sm:inline text-[10px] text-blue-700 dark:text-blue-400">{dayTasks.length} tasks</span>
+                                        </>
                                     )}
                                 </button>
                             );

@@ -11,24 +11,24 @@ const HeroPreviewCard = () => {
             {/* Mockup Container */}
             <div className="relative rounded-2xl border border-gray-200/80 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl shadow-2xl overflow-hidden text-left">
                 {/* Window Chrome / Header */}
-                <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100 dark:border-zinc-800/80 bg-gray-50/70 dark:bg-zinc-900/70">
-                    <div className="flex items-center gap-2">
-                        <span className="size-3 rounded-full bg-red-400/80"></span>
-                        <span className="size-3 rounded-full bg-yellow-400/80"></span>
-                        <span className="size-3 rounded-full bg-green-400/80"></span>
-                        <div className="ml-3 flex items-center gap-2 px-3 py-1 rounded-md bg-gray-200/60 dark:bg-zinc-800 text-xs font-medium text-gray-700 dark:text-zinc-300">
-                            <span className="size-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-                            Sprint #14 • LaunchPad CRM
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-3 border-b border-gray-100 dark:border-zinc-800/80 bg-gray-50/70 dark:bg-zinc-900/70">
+                    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                        <span className="size-2.5 sm:size-3 rounded-full bg-red-400/80 shrink-0"></span>
+                        <span className="size-2.5 sm:size-3 rounded-full bg-yellow-400/80 shrink-0"></span>
+                        <span className="size-2.5 sm:size-3 rounded-full bg-green-400/80 shrink-0"></span>
+                        <div className="ml-1.5 sm:ml-3 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 rounded-md bg-gray-200/60 dark:bg-zinc-800 text-[11px] sm:text-xs font-medium text-gray-700 dark:text-zinc-300 truncate max-w-[170px] sm:max-w-none">
+                            <span className="size-1.5 rounded-full bg-blue-500 animate-pulse shrink-0"></span>
+                            <span className="truncate">Sprint #14 • LaunchPad CRM</span>
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2 shrink-0">
                         <div className="flex -space-x-1.5 overflow-hidden">
-                            <img className="inline-block size-6 rounded-full ring-2 ring-white dark:ring-zinc-900" src={assets.profile_img_a} alt="Alex" />
-                            <img className="inline-block size-6 rounded-full ring-2 ring-white dark:ring-zinc-900" src={assets.profile_img_j} alt="John" />
-                            <img className="inline-block size-6 rounded-full ring-2 ring-white dark:ring-zinc-900" src={assets.profile_img_o} alt="Oliver" />
+                            <img className="inline-block size-5 sm:size-6 rounded-full ring-2 ring-white dark:ring-zinc-900" src={assets.profile_img_a} alt="Alex" />
+                            <img className="inline-block size-5 sm:size-6 rounded-full ring-2 ring-white dark:ring-zinc-900" src={assets.profile_img_j} alt="John" />
+                            <img className="inline-block size-5 sm:size-6 rounded-full ring-2 ring-white dark:ring-zinc-900" src={assets.profile_img_o} alt="Oliver" />
                         </div>
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50">
+                        <span className="text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/50 whitespace-nowrap">
                             74% Done
                         </span>
                     </div>

@@ -14,11 +14,11 @@ const HomeNavbar = () => {
     const { user } = useUser();
 
     return (
-        <nav className="sticky top-0 z-50 flex items-center justify-between px-6 md:px-12 lg:px-20 py-3.5 border-b border-gray-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md transition-colors">
+        <nav className="sticky top-0 z-50 flex items-center justify-between gap-2 px-3 sm:px-6 md:px-12 lg:px-20 py-3 sm:py-3.5 border-b border-gray-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md transition-colors">
             {/* Brand Logo */}
-            <Link to="/" className="flex items-center gap-2.5">
-                <img src={assets.logo_transparent} alt="ProjectFlow Logo" className="size-8 object-contain shrink-0" />
-                <span className="font-bold text-lg md:text-xl tracking-tight text-gray-900 dark:text-white">
+            <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <img src={assets.logo_transparent} alt="ProjectFlow Logo" className="size-7 sm:size-8 object-contain shrink-0" />
+                <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight text-gray-900 dark:text-white">
                     Project<span className="text-blue-600 dark:text-blue-400">Flow</span>
                 </span>
             </Link>
@@ -98,9 +98,22 @@ const HomeNavbar = () => {
             </div>
 
             {/* Mobile Hamburger Button */}
-            <div className="flex items-center gap-2 sm:hidden">
+            <div className="flex items-center gap-1.5 sm:hidden shrink-0">
+                <button
+                    onClick={() => dispatch(toggleSnow())}
+                    title={snowEnabled ? "Disable snow" : "Enable snow"}
+                    aria-label={snowEnabled ? "Disable snow effect" : "Enable snow effect"}
+                    className={`size-8 flex items-center justify-center rounded-lg transition active:scale-95 ${
+                        snowEnabled
+                            ? "bg-blue-50 dark:bg-blue-950/60 text-blue-500 dark:text-blue-300 ring-1 ring-blue-200 dark:ring-blue-800"
+                            : "bg-gray-100 dark:bg-zinc-800 text-gray-400 dark:text-zinc-500"
+                    }`}
+                >
+                    <Snowflake className="size-4" />
+                </button>
                 <button
                     onClick={() => dispatch(toggleTheme())}
+                    aria-label="Toggle theme"
                     className="size-8 flex items-center justify-center bg-gray-100 dark:bg-zinc-800 rounded-lg text-gray-700 dark:text-zinc-200"
                 >
                     {theme === 'light' ? <MoonIcon className="size-4" /> : <SunIcon className="size-4 text-yellow-400" />}
@@ -120,7 +133,7 @@ const HomeNavbar = () => {
 
             {/* Mobile Dropdown Menu */}
             {open && (
-                <div className="absolute top-full left-0 w-full bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 shadow-xl py-4 flex flex-col gap-3 px-6 text-sm sm:hidden z-50">
+                <div className="absolute top-full left-0 w-full bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 shadow-xl py-4 flex flex-col gap-3 px-4 sm:px-6 text-sm sm:hidden z-50 animate-slide-down">
                     <a href="#features" onClick={() => setOpen(false)} className="text-gray-700 dark:text-zinc-200 hover:text-blue-600">Features</a>
                     <a href="#workflow" onClick={() => setOpen(false)} className="text-gray-700 dark:text-zinc-200 hover:text-blue-600">Workflow</a>
                     <a href="#testimonials" onClick={() => setOpen(false)} className="text-gray-700 dark:text-zinc-200 hover:text-blue-600">Reviews</a>

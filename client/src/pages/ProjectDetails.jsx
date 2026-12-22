@@ -61,9 +61,9 @@ export default function ProjectDetail() {
                     <button className="p-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-400" onClick={() => navigate('/projects')}>
                         <ArrowLeftIcon className="w-4 h-4" />
                     </button>
-                    <div className="flex items-center gap-3">
-                        <h1 className="text-xl font-medium">{project.name}</h1>
-                        <span className={`px-2 py-1 rounded text-xs capitalize ${statusColors[project.status]}`} >
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                        <h1 className="text-lg sm:text-xl font-medium break-words">{project.name}</h1>
+                        <span className={`px-2 py-1 rounded text-xs capitalize shrink-0 ${statusColors[project.status]}`} >
                             {project.status.replace("_", " ")}
                         </span>
                     </div>
@@ -75,33 +75,33 @@ export default function ProjectDetail() {
             </div>
 
             {/* Info Cards */}
-            <div className="grid grid-cols-2 sm:flex flex-wrap gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-6">
                 {[
                     { label: "Total Tasks", value: tasks.length, color: "text-zinc-900 dark:text-white" },
                     { label: "Completed", value: tasks.filter((t) => t.status === "DONE").length, color: "text-emerald-700 dark:text-emerald-400" },
                     { label: "In Progress", value: tasks.filter((t) => t.status === "IN_PROGRESS" || t.status === "TODO").length, color: "text-amber-700 dark:text-amber-400" },
                     { label: "Team Members", value: project.members?.length || 0, color: "text-blue-700 dark:text-blue-400" },
                 ].map((card, idx) => (
-                    <div key={idx} className=" dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex justify-between sm:min-w-60 p-4 py-2.5 rounded">
-                        <div>
-                            <div className="text-sm text-zinc-600 dark:text-zinc-400">{card.label}</div>
-                            <div className={`text-2xl font-bold ${card.color}`}>{card.value}</div>
+                    <div key={idx} className=" dark:bg-gradient-to-br dark:from-zinc-800/70 dark:to-zinc-900/50 border border-zinc-200 dark:border-zinc-800 flex justify-between gap-2 sm:min-w-60 p-3 sm:p-4 py-2.5 rounded min-w-0">
+                        <div className="min-w-0">
+                            <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 truncate">{card.label}</div>
+                            <div className={`text-xl sm:text-2xl font-bold ${card.color}`}>{card.value}</div>
                         </div>
-                        <ZapIcon className={`size-4 ${card.color}`} />
+                        <ZapIcon className={`size-4 shrink-0 ${card.color}`} />
                     </div>
                 ))}
             </div>
 
             {/* Tabs */}
             <div>
-                <div className="inline-flex flex-wrap max-sm:grid grid-cols-3 gap-2 border border-zinc-200 dark:border-zinc-800 rounded overflow-hidden">
+                <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap gap-1 sm:gap-2 w-full sm:w-auto border border-zinc-200 dark:border-zinc-800 rounded overflow-hidden">
                     {[
                         { key: "tasks", label: "Tasks", icon: FileStackIcon },
                         { key: "calendar", label: "Calendar", icon: CalendarIcon },
                         { key: "analytics", label: "Analytics", icon: BarChart3Icon },
                         { key: "settings", label: "Settings", icon: SettingsIcon },
                     ].map((tabItem) => (
-                        <button key={tabItem.key} onClick={() => { setActiveTab(tabItem.key); setSearchParams({ id: id, tab: tabItem.key }) }} className={`flex items-center gap-2 px-4 py-2 text-sm transition-all ${activeTab === tabItem.key ? "bg-zinc-100 dark:bg-zinc-800/80" : "hover:bg-zinc-50 dark:hover:bg-zinc-700"}`} >
+                        <button key={tabItem.key} onClick={() => { setActiveTab(tabItem.key); setSearchParams({ id: id, tab: tabItem.key }) }} className={`flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm transition-all ${activeTab === tabItem.key ? "bg-zinc-100 dark:bg-zinc-800/80" : "hover:bg-zinc-50 dark:hover:bg-zinc-700"}`} >
                             <tabItem.icon className="size-3.5" />
                             {tabItem.label}
                         </button>

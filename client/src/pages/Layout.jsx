@@ -48,18 +48,18 @@ const Layout = () => {
 
     if(user && workspaces.length === 0){
         return (
-            <div className='min-h-screen flex justify-center items-center'>
+            <div className='min-h-screen flex justify-center items-center p-4'>
                 <CreateOrganization/>
             </div>
         )
     }
 
     return (
-        <div className="flex bg-white dark:bg-zinc-950 text-gray-900 dark:text-slate-100">
+        <div className="flex bg-white dark:bg-zinc-950 text-gray-900 dark:text-slate-100 overflow-x-clip">
             <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-            <div className="flex-1 flex flex-col h-screen">
+            <div className="flex-1 min-w-0 flex flex-col h-screen">
                 <Navbar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-                <div className="flex-1 h-full p-6 xl:p-10 xl:px-16 overflow-y-scroll">
+                <div className="flex-1 h-full p-3 sm:p-6 xl:p-10 xl:px-16 overflow-y-auto overflow-x-hidden">
                     <Outlet />
                 </div>
             </div>

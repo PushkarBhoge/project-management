@@ -56,8 +56,8 @@ export default function CreateTaskDialog({ showCreateTask, setShowCreateTask, pr
     };
 
     return showCreateTask ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 dark:bg-black/60 backdrop-blur">
-            <div className="bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg shadow-lg w-full max-w-md p-6 text-zinc-900 dark:text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 dark:bg-black/60 backdrop-blur p-3 sm:p-4 animate-fade-in">
+            <div className="bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg shadow-lg w-full max-w-md max-h-[90vh] overflow-y-auto p-4 sm:p-6 text-zinc-900 dark:text-white animate-scale-in">
                 <h2 className="text-xl font-bold mb-4">Create New Task</h2>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -74,7 +74,7 @@ export default function CreateTaskDialog({ showCreateTask, setShowCreateTask, pr
                     </div>
 
                     {/* Type & Priority */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div className="space-y-1">
                             <label className="text-sm font-medium">Type</label>
                             <select value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })} className="w-full rounded dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-zinc-900 dark:text-zinc-200 text-sm mt-1" >
@@ -97,7 +97,7 @@ export default function CreateTaskDialog({ showCreateTask, setShowCreateTask, pr
                     </div>
 
                     {/* Assignee and Status */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                         <div className="space-y-1">
                             <label className="text-sm font-medium">Assignee</label>
                             <select value={formData.assigneeId} onChange={(e) => setFormData({ ...formData, assigneeId: e.target.value })} className="w-full rounded dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 px-3 py-2 text-zinc-900 dark:text-zinc-200 text-sm mt-1" >
